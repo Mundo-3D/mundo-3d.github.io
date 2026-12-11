@@ -35,16 +35,24 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rg
 .nav img{width:42px;height:42px;border-radius:11px}
 .nav .brand{font-weight:800;letter-spacing:.4px;font-size:1.05rem}
 .nav .brand span{color:var(--green)}
-.nav nav{margin-left:auto;display:flex;gap:22px;font-size:.95rem;color:var(--muted)}
-.nav nav a{text-decoration:none}
-.nav nav a:hover{color:var(--green2)}
 .btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 26px;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer;border:0}
 .btn:hover{transform:translateY(-2px)}
 .btn-green{background:linear-gradient(135deg,var(--green),#3ecf2e);color:#06230a;box-shadow:0 8px 26px rgba(105,229,63,.35)}
 .btn-yellow{background:linear-gradient(135deg,var(--yellow),#ffb800);color:#2a2000;box-shadow:0 8px 26px rgba(245,214,0,.3)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn-sm{padding:9px 18px;font-size:.9rem}
-@media(max-width:720px){.nav nav{display:none}}
+.nav .btn{margin-left:auto}
+.menu-btn{margin-left:14px;background:transparent;border:1px solid var(--line);border-radius:12px;width:44px;height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--green2);border-radius:2px;transition:transform .25s ease,opacity .25s ease}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-panel{max-height:0;overflow:hidden;transition:max-height .35s ease;border-top:1px solid transparent;background:rgba(4,20,26,.92)}
+.nav-panel.open{max-height:440px;border-top-color:rgba(105,229,63,.15)}
+.nav-panel nav{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:14px;padding-bottom:18px}
+.nav-panel a{color:var(--muted);text-decoration:none;font-size:1rem;padding:6px 0}
+.nav-panel a:hover,.nav-panel a.active{color:var(--green2);font-weight:700}
+@media(max-width:720px){.nav-panel nav{flex-direction:column;gap:2px}.nav .btn{display:none}}
 
 /* hero */
 .hero{padding:84px 0 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
@@ -147,7 +155,11 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap nav">
     <img src="logo.jpg" alt="Logo Mundo 3D Academy">
     <div class="brand">MUNDO 3D <span>ACADEMY</span></div>
-    <nav>
+    <a class="btn btn-green btn-sm" href="#cursos">Começar agora</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navPanel"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-panel" id="navPanel">
+    <nav class="wrap">
       <a href="#cursos">Cursos</a>
       <a href="produtos-digitais.html">Produtos digitais</a>
       <a href="#como-funciona">Como funciona</a>
@@ -155,7 +167,6 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
       <a href="#faq">Dúvidas</a>
       <a href="https://mundo3d.hotmart.app/" target="_blank" rel="noopener">Vitrine Hotmart</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="#cursos">Começar agora</a>
   </div>
 </header>
 
@@ -332,6 +343,24 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 </footer>
 
 <script>
+// Menu retrátil
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var panel = document.getElementById('navPanel');
+  if(!btn || !panel) return;
+  function setOpen(open){
+    panel.classList.toggle('open', open);
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  btn.addEventListener('click', function(){ setOpen(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(panel.classList.contains('open') && !e.target.closest('header')) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+})();
 // Reveal on scroll (respeita quem prefere menos movimento)
 (function(){
   var els = document.querySelectorAll('.reveal');
