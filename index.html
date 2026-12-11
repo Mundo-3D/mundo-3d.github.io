@@ -152,6 +152,35 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 .wa-float:hover{transform:translateY(-2px);background:rgba(6,48,28,.95)}
 .wa-float svg{width:16px;height:16px;flex:none}
 @media(max-width:560px){.wa-float{right:12px;bottom:12px;font-size:.72rem;padding:9px 13px}}
+
+/* efeito impressora 3D no título: camadas sendo depositadas de baixo para cima */
+.hero-print{position:relative}
+.hero-print h1{animation:printReveal 9s ease-in-out infinite}
+@keyframes printReveal{
+  0%{clip-path:inset(100% 0 0 0);opacity:1}
+  50%{clip-path:inset(0 0 0 0);opacity:1}
+  88%{clip-path:inset(0 0 0 0);opacity:1}
+  96%{clip-path:inset(0 0 0 0);opacity:0}
+  100%{clip-path:inset(100% 0 0 0);opacity:1}
+}
+.nozzle{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;animation:nozzleRise 9s ease-in-out infinite}
+@keyframes nozzleRise{
+  0%{bottom:0;opacity:1}
+  50%{bottom:100%;opacity:1}
+  54%{bottom:100%;opacity:0}
+  96%{bottom:100%;opacity:0}
+  100%{bottom:0;opacity:0}
+}
+.nozzle::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(105,229,63,.85),rgba(245,214,0,.85),transparent);box-shadow:0 0 14px rgba(105,229,63,.8)}
+.nozzle-dot{position:absolute;top:-5px;left:0;width:12px;height:12px;margin-left:-6px;border-radius:3px;background:linear-gradient(180deg,#f5d600,#ff9d00);box-shadow:0 0 16px rgba(245,214,0,.95);animation:nozzleSweep .5s ease-in-out infinite alternate}
+.nozzle-dot::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:4px solid transparent;border-top:7px solid #ffb800}
+@keyframes nozzleSweep{from{left:2%}to{left:98%}}
+/* linhas de camada no cubo */
+.face{background-image:repeating-linear-gradient(0deg,rgba(105,229,63,.07) 0 2px,transparent 2px 7px)}
+@media (prefers-reduced-motion: reduce){
+  .hero-print h1{animation:none;clip-path:none}
+  .nozzle{display:none}
+}
 </style>
 </head>
 <body>
@@ -182,7 +211,10 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   <div class="hero">
     <div>
       <span class="kicker">Formação completa em impressão 3D</span>
-      <h1>Da primeira impressão <span class="hl">à modelagem com IA</span></h1>
+      <div class="hero-print">
+        <h1>Da primeira impressão <span class="hl">à modelagem com IA</span></h1>
+        <div class="nozzle" aria-hidden="true"><span class="nozzle-dot"></span></div>
+      </div>
       <p class="lead">Aprenda impressão 3D passo a passo, com aulas práticas de bancada: escolha da impressora, montagem, calibração, fatiamento, manutenção e modelagem. Sem enrolação — do zero à peça pronta.</p>
       <div class="cta">
         <a class="btn btn-green" href="#cursos">Escolher meu curso</a>
