@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analise seu STL grátis — custo, filamento e tempo | Mundo 3D Academy</title>
+<meta name="description" content="Envie seu arquivo STL e descubra na hora: dimensões, volume, gramas de filamento, tempo estimado de impressão e custo da peça. Grátis e privado — o arquivo não sai do seu aparelho.">
+<style>
+:root{--bg:#04120e;--card:#0a1f1a;--line:#1d4d3f;--green:#00ffaa;--txt:#eafff5;--mut:#9fd8c3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;border-radius:10px}header b{letter-spacing:.04em}header b span{color:var(--green)}
+header nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}header a{color:var(--mut);text-decoration:none;font-size:.95em}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.9em;line-height:1.15}h1 span{color:var(--green)}
+.sub{color:var(--mut);font-size:1.05em}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:38px 20px;text-align:center;background:var(--card);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--green);background:#0c2a21}
+.drop .big{font-size:2.4em}.drop p{color:var(--mut)}
+.btn{display:inline-block;background:var(--green);color:#03251a;font-weight:700;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;text-decoration:none;font-size:1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat small{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-size:.72em}
+.stat div{font-size:1.45em;font-weight:800;margin-top:4px}.stat em{font-style:normal;color:var(--green);font-size:.62em}
+label{display:block;color:var(--mut);font-size:.9em;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#071a15;color:var(--txt)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.cols{grid-template-columns:1fr}}
+.note{color:var(--mut);font-size:.88em;line-height:1.55}
+.cta{margin-top:30px;background:linear-gradient(135deg,#0c2a21,#071a15);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+#result{display:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.jpg" alt="Mundo 3D Academy"><b>MUNDO 3D <span>ACADEMY</span></b>
+  <nav><a href="index.html">Início</a><a href="ferramentas.html">Ferramentas grátis</a><a href="index.html#guias">Guias gratuitos</a><a href="formacao.html">Formação Master</a></nav>
+</header>
+<main class="wrap">
+  <h1>Analise seu STL <span>grátis</span></h1>
+  <p class="sub">Envie o arquivo da sua peça e descubra na hora: <b>dimensões, volume, gramas de filamento, tempo estimado e custo de impressão</b>. 🔒 Privado: o arquivo é analisado no seu próprio aparelho e <b>não é enviado para nenhum servidor</b>.</p>
+
+  <div class="drop" id="drop">
+    <div class="big">🧊</div>
+    <p><b>Arraste seu arquivo .STL aqui</b><br>ou clique para escolher</p>
+    <button class="btn" type="button">Escolher arquivo STL</button>
+    <input type="file" id="file" accept=".stl" hidden>
+  </div>
+  <p class="note" id="fname"></p>
+
+  <section id="result">
+    <div class="grid">
+      <div class="stat"><small>Dimensões (mm)</small><div id="r-dims">—</div></div>
+      <div class="stat"><small>Volume da peça</small><div id="r-vol">—</div></div>
+      <div class="stat"><small>Filamento estimado</small><div id="r-grams">—</div></div>
+      <div class="stat"><small>Tempo estimado</small><div id="r-time">—</div></div>
+      <div class="stat"><small>Custo de material</small><div id="r-cost">—</div></div>
+      <div class="stat"><small>Preço sugerido de venda</small><div id="r-price">—</div></div>
+    </div>
+
+    <div class="cols">
+      <div><label>Material</label>
+        <select id="material">
+          <option value="1.24" selected>PLA (1,24 g/cm³)</option>
+          <option value="1.27">PETG (1,27 g/cm³)</option>
+          <option value="1.04">ABS (1,04 g/cm³)</option>
+          <option value="1.21">TPU (1,21 g/cm³)</option>
+        </select></div>
+      <div><label>Preço do filamento (R$/kg)</label><input type="number" id="pricekg" value="110" min="1"></div>
+      <div><label>Preenchimento / infill (%)</label><input type="number" id="infill" value="15" min="0" max="100"></div>
+      <div><label>Margem de venda (× custo)</label><input type="number" id="margin" value="3" min="1" step="0.5"></div>
+    </div>
+    <p class="note">Estimativa: paredes + infill sobre o volume do modelo, vazão típica de impressora FDM doméstica. Suportes, purga e falhas não incluídos — use como referência rápida de custo e precificação. Para o cálculo completo (energia, máquina, mão de obra), use nossa <a href="calculadora.html" style="color:var(--green)">Calculadora de Precificação</a>.</p>
+
+    <div class="cta">
+      <h3>Quer imprimir essa peça sem erro — e vender com lucro?</h3>
+      <p class="note">Comece pelo e-book ou venha para a formação completa, da primeira impressão à modelagem com IA.</p>
+      <a class="btn" href="https://go.hotmart.com/P108275536N" target="_blank" rel="noopener">E-book Impressão 3D do Zero — R$ 29,90</a>
+      <p class="note"><a href="formacao.html" style="color:var(--green)">Conhecer a Formação Master IA + 3D (Turma Fundadora)</a></p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var drop=document.getElementById('drop'),file=document.getElementById('file'),model=null;
+  drop.addEventListener('click',function(){file.click()});
+  ['dragover','dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.toggle('over',ev==='dragover')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+  file.addEventListener('change',function(){if(file.files[0])load(file.files[0])});
+  ['material','pricekg','infill','margin'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+
+  function load(f){
+    document.getElementById('fname').textContent='Arquivo: '+f.name+' ('+(f.size/1048576).toFixed(2)+' MB) — analisando…';
+    f.arrayBuffer().then(function(buf){
+      model=parseSTL(buf);
+      if(!model||!model.tris){document.getElementById('fname').textContent='⚠️ Não consegui ler esse STL. Confira se é um arquivo .stl válido (binário ou ASCII).';return;}
+      document.getElementById('fname').textContent='✅ '+f.name+' — '+model.tris.toLocaleString('pt-BR')+' triângulos analisados no seu aparelho.';
+      document.getElementById('result').style.display='block';
+      calc();
+      document.getElementById('result').scrollIntoView({behavior:'smooth'});
+    });
+  }
+  function parseSTL(buf){
+    var dv=new DataView(buf);
+    if(buf.byteLength>=84){
+      var n=dv.getUint32(80,true);
+      if(84+n*50===buf.byteLength){
+        var vol=0,min=[1e18,1e18,1e18],max=[-1e18,-1e18,-1e18];
+        for(var i=0;i<n;i++){
+          var o=84+i*50+12,v=[];
+          for(var k=0;k<3;k++){v.push([dv.getFloat32(o+k*12,true),dv.getFloat32(o+k*12+4,true),dv.getFloat32(o+k*12+8,true)]);}
+          vol+=dot(v[0],cross(v[1],v[2]))/6;
+          for(var a=0;a<3;a++)for(var b=0;b<3;b++){min[b]=Math.min(min[b],v[a][b]);max[b]=Math.max(max[b],v[a][b]);}
+        }
+        return{tris:n,volCm3:Math.abs(vol)/1000,dims:[max[0]-min[0],max[1]-min[1],max[2]-min[2]]};
+      }
+    }
+    var txt=new TextDecoder().decode(buf),verts=[],m,re=/vertex\s+([-\d.eE+]+)\s+([-\d.eE+]+)\s+([-\d.eE+]+)/g;
+    while((m=re.exec(txt))!==null)verts.push([+m[1],+m[2],+m[3]]);
+    if(verts.length<3)return null;
+    var vol2=0,min2=[1e18,1e18,1e18],max2=[-1e18,-1e18,-1e18];
+    for(var i2=0;i2+2<verts.length;i2+=3)vol2+=dot(verts[i2],cross(verts[i2+1],verts[i2+2]))/6;
+    verts.forEach(function(v){for(var b=0;b<3;b++){min2[b]=Math.min(min2[b],v[b]);max2[b]=Math.max(max2[b],v[b]);}});
+    return{tris:verts.length/3,volCm3:Math.abs(vol2)/1000,dims:[max2[0]-min2[0],max2[1]-min2[1],max2[2]-min2[2]]};
+  }
+  function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+  function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+  function fmt(v,d){return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+  function calc(){
+    if(!model)return;
+    var density=+document.getElementById('material').value,
+        priceKg=+document.getElementById('pricekg').value||110,
+        infill=Math.min(100,Math.max(0,+document.getElementById('infill').value||0)),
+        margin=+document.getElementById('margin').value||3;
+    // fracao solida estimada: paredes/perimetros ~35% do volume + infill no restante
+    var solid=model.volCm3*(0.35+0.65*infill/100);
+    var grams=solid*density;
+    var cost=grams/1000*priceKg;
+    var hours=solid*1000/ (12*3600) * 8; // vazao efetiva ~12 mm3/s c/ deslocamentos -> aprox
+    hours=solid/4.5; // ~4,5 cm3/h efetivo domestico
+    var h=Math.floor(hours),min=Math.round((hours-h)*60);
+    document.getElementById('r-dims').innerHTML=model.dims.map(function(d){return fmt(d,1)}).join(' × ')+' <em>mm</em>';
+    document.getElementById('r-vol').innerHTML=fmt(model.volCm3,1)+' <em>cm³</em>';
+    document.getElementById('r-grams').innerHTML=fmt(grams,0)+' <em>g</em>';
+    document.getElementById('r-time').innerHTML=(h>0?h+'h ':'')+min+'<em>min</em>';
+    document.getElementById('r-cost').innerHTML='R$ '+fmt(cost,2);
+    document.getElementById('r-price').innerHTML='R$ '+fmt(cost*margin,2);
+  }
+})();
+</script>
+</body>
+</html>
