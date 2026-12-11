@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparador de Planos — Mundo 3D Academy</title>
+<meta name="description" content="Compare e-book, VIP mensal e Formação Master IA + 3D e escolha seu caminho.">
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--panel:#07303a;--line:rgba(105,229,63,.25);--green:#69e53f;--green2:#a6ff7a;--yellow:#f5d600;--text:#f2f7f5;--muted:#c5d8d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;padding:8px}
+.wrap{background:linear-gradient(180deg,#08333f,#04141a);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:920px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:1.35rem;font-weight:900}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:#04141a;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer}
+.tab.active{background:var(--green);color:#06230a;border-color:var(--green)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(105,229,63,.12);font-size:.9rem}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.8px}
+td:not(:first-child),th:not(:first-child){text-align:center}
+.yes{color:var(--green2);font-weight:800}
+.no{color:rgba(197,216,212,.38)}
+.col-hl{background:rgba(245,214,0,.06)}
+.badge{display:inline-block;background:var(--yellow);color:#2a2000;font-size:.68rem;font-weight:900;padding:3px 9px;border-radius:999px;margin-bottom:4px}
+tr.hidden{display:none}
+
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(139,61,255,.25),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(105,229,63,.14),transparent 60%),linear-gradient(180deg,#06222b,#04141a 60%,#03100f);min-height:100vh;padding:0}
+main{max-width:760px;margin:0 auto;padding:34px 18px 60px}
+.box{margin:0 auto}
+footer{text-align:center;color:#8fa8a3;font-size:.85rem;padding:0 18px 34px}
+</style>
+</head>
+<body>
+<header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(4,20,26,.85);border-bottom:1px solid rgba(105,229,63,.15)">
+<div style="max-width:1140px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#f2f7f5"><img src="logo.jpg" alt="Logo Mundo 3D Academy" style="width:42px;height:42px;border-radius:11px"><strong>MUNDO 3D <span style="color:#69e53f">ACADEMY</span></strong></a>
+<nav style="margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem">
+<a href="index.html" style="color:#b9cdc9;text-decoration:none">Início</a>
+<a href="calculadora.html" style="color:#b9cdc9;text-decoration:none">Calculadora</a>
+<a href="diagnostico.html" style="color:#b9cdc9;text-decoration:none">Diagnóstico</a>
+<a href="comparador.html" style="color:#b9cdc9;text-decoration:none">Planos</a>
+<a href="formacao.html" style="color:#b9cdc9;text-decoration:none">Formação</a>
+<a href="produtos-digitais.html" style="color:#b9cdc9;text-decoration:none">Produtos digitais</a>
+</nav></div></header>
+<main>
+
+<div class="wrap">
+  <div class="head">
+    <h2>Comparador de Planos — Mundo 3D Academy</h2>
+    <div class="tabs">
+      <button class="tab active" data-g="all">Tudo</button>
+      <button class="tab" data-g="base">Impressão &amp; Base</button>
+      <button class="tab" data-g="avancado">IA &amp; Negócio</button>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>O que está incluído</th>
+        <th>E-book do Zero<br><b style="color:#f2f7f5">R$ 29,90</b></th>
+        <th>Curso + VIP<br><b style="color:#69e53f">R$ 49,90/mês</b></th>
+        <th class="col-hl"><span class="badge">FUNDADOR</span><br>Master IA + 3D<br><b style="color:#f5d600">R$ 997</b></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-g="base"><td>Guia de escolha de impressora e filamentos</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes col-hl">✓</td></tr>
+      <tr data-g="base"><td>14 aulas em vídeo + calibração de bancada</td><td class="no">—</td><td class="yes">✓</td><td class="yes col-hl">✓</td></tr>
+      <tr data-g="base"><td>5 perfis prontos + 10 STLs testados</td><td class="no">—</td><td class="yes">✓</td><td class="yes col-hl">✓</td></tr>
+      <tr data-g="base"><td>Grupo VIP WhatsApp + Gerador STL/3MF</td><td class="no">—</td><td class="yes">✓</td><td class="yes col-hl">✓</td></tr>
+      <tr data-g="avancado"><td>Modelagem com IA + Engenharia reversa</td><td class="no">—</td><td class="no">—</td><td class="yes col-hl">✓</td></tr>
+      <tr data-g="avancado"><td>Materiais técnicos, resina e multicolor</td><td class="no">—</td><td class="no">—</td><td class="yes col-hl">✓</td></tr>
+      <tr data-g="avancado"><td>Precificação, marketplaces e +50 peças</td><td class="no">—</td><td class="no">—</td><td class="yes col-hl">✓</td></tr>
+    </tbody>
+  </table>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    var g=t.getAttribute('data-g');
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+    document.querySelectorAll('tbody tr').forEach(function(r){
+      r.classList.toggle('hidden', g!=='all' && r.getAttribute('data-g')!==g);
+    });
+  });
+});
+</script>
+
+<div style="max-width:680px;margin:26px auto 0;text-align:center;background:rgba(105,229,63,.08);border:1px solid rgba(105,229,63,.3);border-radius:18px;padding:22px">
+<p style="margin:0 0 6px;font-weight:800;color:#f2f7f5">Quer dominar a impressão 3D do zero?</p>
+<p style="margin:0 0 14px;color:#b9cdc9;font-size:.93rem">Comece pelo e-book Impressão 3D do Zero — R$ 29,90, com garantia de 7 dias.</p>
+<a href="https://go.hotmart.com/P108275536N" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#69e53f,#3ecf2e);color:#06230a;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:999px">Quero o e-book</a>
+<p style="margin:14px 0 0"><a href="index.html" style="color:#a6ff7a;text-decoration:none;font-size:.9rem">← Voltar para a página inicial</a></p></div>
+</main>
+<footer>Mundo 3D Academy · Formação completa em impressão 3D · mundo3dacademy@gmail.com</footer>
+</body>
+</html>

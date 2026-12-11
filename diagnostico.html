@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Rápido de Impressora 3D — Mundo 3D Academy</title>
+<meta name="description" content="Descubra qual impressora 3D combina com você e baixe o guia de qualidade gratuito.">
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--panel:#07303a;--line:rgba(105,229,63,.28);--green:#69e53f;--green2:#a6ff7a;--text:#f2f7f5;--muted:#c5d8d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;padding:8px}
+.box{background:linear-gradient(180deg,#08333f,#04141a);border:1px solid var(--line);border-radius:22px;padding:28px;max-width:720px}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--green2);margin-bottom:6px}
+h2{font-size:1.4rem;font-weight:900;margin-bottom:6px}
+.sub{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:520px){.brands{grid-template-columns:1fr}}
+.brand-btn{background:#04141a;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:800;cursor:pointer;text-align:center;transition:all .18s ease}
+.brand-btn:hover{border-color:rgba(105,229,63,.6)}
+.brand-btn.active{background:rgba(105,229,63,.16);border-color:var(--green);color:var(--green2)}
+.rec{background:rgba(7,48,58,.65);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rec h3{font-size:1.15rem;margin-bottom:8px;color:var(--green2)}
+.rec p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.rec ul{list-style:none;display:grid;gap:6px;margin-bottom:16px;font-size:.9rem;color:var(--text)}
+.rec ul li::before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
+.btn{display:inline-block;text-decoration:none;background:linear-gradient(135deg,var(--green),#3ecf2e);color:#06230a;font-weight:800;padding:10px 20px;border-radius:999px;font-size:.88rem}
+
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(139,61,255,.25),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(105,229,63,.14),transparent 60%),linear-gradient(180deg,#06222b,#04141a 60%,#03100f);min-height:100vh;padding:0}
+main{max-width:760px;margin:0 auto;padding:34px 18px 60px}
+.box{margin:0 auto}
+footer{text-align:center;color:#8fa8a3;font-size:.85rem;padding:0 18px 34px}
+</style>
+</head>
+<body>
+<header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(4,20,26,.85);border-bottom:1px solid rgba(105,229,63,.15)">
+<div style="max-width:1140px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#f2f7f5"><img src="logo.jpg" alt="Logo Mundo 3D Academy" style="width:42px;height:42px;border-radius:11px"><strong>MUNDO 3D <span style="color:#69e53f">ACADEMY</span></strong></a>
+<nav style="margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem">
+<a href="index.html" style="color:#b9cdc9;text-decoration:none">Início</a>
+<a href="calculadora.html" style="color:#b9cdc9;text-decoration:none">Calculadora</a>
+<a href="diagnostico.html" style="color:#b9cdc9;text-decoration:none">Diagnóstico</a>
+<a href="comparador.html" style="color:#b9cdc9;text-decoration:none">Planos</a>
+<a href="formacao.html" style="color:#b9cdc9;text-decoration:none">Formação</a>
+<a href="produtos-digitais.html" style="color:#b9cdc9;text-decoration:none">Produtos digitais</a>
+</nav></div></header>
+<main>
+
+<div class="box">
+  <div class="kicker">Recomendação rápida · Guias e Perfis</div>
+  <h2>Qual é a sua impressora 3D?</h2>
+  <p class="sub">Selecione a marca da sua máquina para ver o guia gratuito e os ajustes recomendados.</p>
+  <div class="brands">
+    <button class="brand-btn active" data-b="bambu">Bambu Lab</button>
+    <button class="brand-btn" data-b="creality">Creality</button>
+    <button class="brand-btn" data-b="kobra">Anycubic Kobra</button>
+  </div>
+  <div class="rec" id="recBox">
+    <h3 id="recTitle">Kit recomendado para Bambu Lab (A1 / P1S / X1C)</h3>
+    <p id="recDesc">Guia de qualidade máxima com 32 páginas focado em bico 0,4 mm e fatiamento no Bambu Studio.</p>
+    <ul id="recList">
+      <li>Guia gratuito Bambu Lab (PDF · 6,9 MB)</li>
+      <li>Perfis prontos: rascunho, padrão e detalhado</li>
+      <li>Checklist de calibração de fluxo e primeira camada</li>
+    </ul>
+    <a id="recLink" class="btn" href="index.html#guias" target="_blank" rel="noopener">Baixar guia grátis Bambu Lab</a>
+  </div>
+</div>
+<script>
+var data={
+  bambu:{title:'Kit recomendado para Bambu Lab (A1 / P1S / X1C)',desc:'Guia de qualidade máxima com 32 páginas focado em bico 0,4 mm e fatiamento no Bambu Studio.',items:['Guia gratuito Bambu Lab (PDF · 6,9 MB)','Perfis prontos: rascunho, padrão e detalhado','Checklist de calibração de fluxo e primeira camada'],href:'index.html#guias',cta:'Baixar guia grátis Bambu Lab'},
+  creality:{title:'Kit recomendado para Creality (Ender-3 V3 / K1)',desc:'Guia completo de nivelamento, retração e ajuste fino no OrcaSlicer para máquinas Creality.',items:['Guia gratuito Creality (PDF · 16,2 MB)','Perfis testados para Ender-3 V3 e K1','Checklist contra warping, stringing e entupimento'],href:'https://mundo-3d.github.io/guia-qualidade-creality.pdf',cta:'Baixar guia grátis Creality'},
+  kobra:{title:'Kit recomendado para Anycubic Kobra',desc:'24 passos na ordem certa para estabilizar velocidade, adesão de mesa e acabamento na linha Kobra.',items:['Guia gratuito Kobra (PDF · 13,0 MB)','Perfis calibrados para Kobra 2 no OrcaSlicer','Tabela rápida de temperatura e retração'],href:'https://mundo-3d.github.io/guia-qualidade-kobra.pdf',cta:'Baixar guia grátis Kobra'}
+};
+document.querySelectorAll('.brand-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-b'), d=data[k];
+    document.querySelectorAll('.brand-btn').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    document.getElementById('recTitle').textContent=d.title;
+    document.getElementById('recDesc').textContent=d.desc;
+    document.getElementById('recList').innerHTML=d.items.map(function(i){return '<li>'+i+'</li>';}).join('');
+    var a=document.getElementById('recLink'); a.href=d.href; a.textContent=d.cta;
+  });
+});
+</script>
+
+<div style="max-width:680px;margin:26px auto 0;text-align:center;background:rgba(105,229,63,.08);border:1px solid rgba(105,229,63,.3);border-radius:18px;padding:22px">
+<p style="margin:0 0 6px;font-weight:800;color:#f2f7f5">Quer dominar a impressão 3D do zero?</p>
+<p style="margin:0 0 14px;color:#b9cdc9;font-size:.93rem">Comece pelo e-book Impressão 3D do Zero — R$ 29,90, com garantia de 7 dias.</p>
+<a href="https://go.hotmart.com/P108275536N" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#69e53f,#3ecf2e);color:#06230a;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:999px">Quero o e-book</a>
+<p style="margin:14px 0 0"><a href="index.html" style="color:#a6ff7a;text-decoration:none;font-size:.9rem">← Voltar para a página inicial</a></p></div>
+</main>
+<footer>Mundo 3D Academy · Formação completa em impressão 3D · mundo3dacademy@gmail.com</footer>
+</body>
+</html>

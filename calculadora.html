@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Precificação para Makers — Mundo 3D Academy</title>
+<meta name="description" content="Calcule o custo e o preço de venda das suas peças impressas em 3D.">
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--bg:#06222b;--panel:#08333f;--line:rgba(105,229,63,.28);--green:#69e53f;--green2:#a6ff7a;--text:#f2f7f5;--muted:#c5d8d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;padding:8px}
+.box{background:linear-gradient(180deg,var(--panel),#04141a);border:1px solid var(--line);border-radius:22px;padding:28px;max-width:680px}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--green2);margin-bottom:8px}
+h2{font-size:1.45rem;font-weight:900;margin-bottom:6px}
+.sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#04141a;color:var(--text);font-size:.96rem;outline:none}
+.field input:focus{border-color:var(--green)}
+.result{background:rgba(105,229,63,.09);border:1px solid rgba(105,229,63,.35);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+@media(max-width:520px){.result{grid-template-columns:1fr}}
+.result span{display:block;font-size:.78rem;color:var(--muted)}
+.result b{display:block;font-size:1.35rem;color:var(--text);margin-top:4px}
+.result .hl b{color:var(--green2);font-size:1.55rem}
+.cta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:.86rem;color:var(--muted)}
+.btn{text-decoration:none;background:linear-gradient(135deg,var(--green),#3ecf2e);color:#06230a;font-weight:800;padding:10px 18px;border-radius:999px;font-size:.86rem}
+
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(139,61,255,.25),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(105,229,63,.14),transparent 60%),linear-gradient(180deg,#06222b,#04141a 60%,#03100f);min-height:100vh;padding:0}
+main{max-width:760px;margin:0 auto;padding:34px 18px 60px}
+.box{margin:0 auto}
+footer{text-align:center;color:#8fa8a3;font-size:.85rem;padding:0 18px 34px}
+</style>
+</head>
+<body>
+<header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(4,20,26,.85);border-bottom:1px solid rgba(105,229,63,.15)">
+<div style="max-width:1140px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#f2f7f5"><img src="logo.jpg" alt="Logo Mundo 3D Academy" style="width:42px;height:42px;border-radius:11px"><strong>MUNDO 3D <span style="color:#69e53f">ACADEMY</span></strong></a>
+<nav style="margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem">
+<a href="index.html" style="color:#b9cdc9;text-decoration:none">Início</a>
+<a href="calculadora.html" style="color:#b9cdc9;text-decoration:none">Calculadora</a>
+<a href="diagnostico.html" style="color:#b9cdc9;text-decoration:none">Diagnóstico</a>
+<a href="comparador.html" style="color:#b9cdc9;text-decoration:none">Planos</a>
+<a href="formacao.html" style="color:#b9cdc9;text-decoration:none">Formação</a>
+<a href="produtos-digitais.html" style="color:#b9cdc9;text-decoration:none">Produtos digitais</a>
+</nav></div></header>
+<main>
+
+<div class="box">
+  <div class="kicker">Amostra interativa · Planilha de Precificação</div>
+  <h2>Calculadora de Preço para Makers</h2>
+  <p class="sub">Simule o custo real e o preço de venda ideal de qualquer peça 3D em segundos.</p>
+  <div class="grid">
+    <div class="field"><label for="peso">Peso da peça (gramas)</label><input id="peso" type="number" value="85" min="1"></div>
+    <div class="field"><label for="kg">Valor do rolo 1 kg (R$)</label><input id="kg" type="number" value="110" min="1"></div>
+    <div class="field"><label for="horas">Tempo de impressão (horas)</label><input id="horas" type="number" value="4.5" step="0.5" min="0.5"></div>
+    <div class="field"><label for="margem">Margem de lucro (%)</label><input id="margem" type="number" value="120" min="10"></div>
+  </div>
+  <div class="result">
+    <div><span>Custo material + energia</span><b id="custoOut">R$ 12,05</b></div>
+    <div><span>Lucro estimado</span><b id="lucroOut">R$ 14,46</b></div>
+    <div class="hl"><span>Preço sugerido</span><b id="precoOut">R$ 26,51</b></div>
+  </div>
+  <div class="cta-row">
+    <span>Inclui R$ 0,60/h de energia + desgaste</span>
+    <a class="btn" href="https://pay.hotmart.com/F108883072Q" target="_blank" rel="noopener">Baixar planilha completa — R$ 19,90</a>
+  </div>
+</div>
+<script>
+function calc(){
+  var p = parseFloat(document.getElementById('peso').value)||0;
+  var kg = parseFloat(document.getElementById('kg').value)||0;
+  var h = parseFloat(document.getElementById('horas').value)||0;
+  var m = parseFloat(document.getElementById('margem').value)||0;
+  var custo = (p/1000)*kg + h*0.60;
+  var lucro = custo*(m/100);
+  var preco = custo + lucro;
+  document.getElementById('custoOut').textContent = 'R$ ' + custo.toFixed(2).replace('.',',');
+  document.getElementById('lucroOut').textContent = 'R$ ' + lucro.toFixed(2).replace('.',',');
+  document.getElementById('precoOut').textContent = 'R$ ' + preco.toFixed(2).replace('.',',');
+}
+['peso','kg','horas','margem'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script>
+
+<div style="max-width:680px;margin:26px auto 0;text-align:center;background:rgba(105,229,63,.08);border:1px solid rgba(105,229,63,.3);border-radius:18px;padding:22px">
+<p style="margin:0 0 6px;font-weight:800;color:#f2f7f5">Quer dominar a impressão 3D do zero?</p>
+<p style="margin:0 0 14px;color:#b9cdc9;font-size:.93rem">Comece pelo e-book Impressão 3D do Zero — R$ 29,90, com garantia de 7 dias.</p>
+<a href="https://go.hotmart.com/P108275536N" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#69e53f,#3ecf2e);color:#06230a;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:999px">Quero o e-book</a>
+<p style="margin:14px 0 0"><a href="index.html" style="color:#a6ff7a;text-decoration:none;font-size:.9rem">← Voltar para a página inicial</a></p></div>
+</main>
+<footer>Mundo 3D Academy · Formação completa em impressão 3D · mundo3dacademy@gmail.com</footer>
+</body>
+</html>
